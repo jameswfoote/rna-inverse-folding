@@ -1,0 +1,468 @@
+% Build with: tectonic rna-inverse-folding.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.85in,bottom=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz}
+\usepackage{iftex,flafter}
+\ifPDFTeX\else\usepackage{unicode-math}\fi
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={RNA inverse folding without prescribed bases is NP-complete in the Watson–Crick maximum-pair model},pdfauthor={James Foote},pdfsubject={Computational complexity of unique RNA secondary-structure design}}
+\definecolor{accent}{HTML}{24675F}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\setcounter{secnumdepth}{2}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\raggedbottom
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=7000
+\clubpenalty=7000
+\begin{document}
+\begin{center}
+\vspace*{11.9375pt}% Keep the original abstract and body at their printed positions.
+{\Large\bfseries RNA inverse folding without prescribed bases\\[2pt]
+is NP-complete in the Watson–Crick maximum-pair model\par}
+\vspace{.8em}
+{\large James Foote}\enspace\textperiodcentered\enspace
+University of British Columbia\enspace\textperiodcentered\enspace
+{\small 28 November 2026}
+\end{center}
+
+\begin{abstract}
+We prove that it is NP-complete to decide whether a pseudoknot-free target is the unique maximum-pair fold of some RNA sequence. Only Watson--Crick pairs are allowed, adjacent sites may pair, and the target specifies no bases. The reduction encodes a hypergraph coloring in the relative letters of three arms. An integral flow transfers any competing clause fold at the lengths used by the reduction to one of six finite instances. A counting argument then keeps independently designed clauses from interfering.
+\end{abstract}
+
+\section{Problem and proof strategy}\label{sec:prelim}
+Matching parentheses specify the pairs of an $n$-site target and dots its unpaired sites. A fold is a noncrossing partial matching on the sites of a word over
+$\{\mathrm A,\mathrm C,\mathrm G,\mathrm U\}$. Each pair must join complementary letters
+(A--U or C--G) and scores one. Write $\bar p$ for the complement of $p$.
+A word \emph{designs} a target $S$ if it is compatible with $S$ and every other compatible fold has fewer than $|S|$ pairs. A distinct fold with at least $|S|$ pairs is a \emph{competitor}.
+
+\begin{theorem}\label{thm:main}
+Given only a dot-bracket target, deciding whether some word designs it is NP-complete under polynomial-time many-one reductions.
+\end{theorem}
+
+Condon posed the design question for thermodynamic energies~\cite[\S5]{condon}. For the maximum-pair model, prior results characterize saturated targets~\cite{hales}, establish hardness with prescribed bases~\cite{bonnet}, and give a linear-time algorithm when every helix has length at least three~\cite{boury}. A further guarantee covers motif-free targets with at most two helices of length two and all others of length at least three~\cite{jogalekar}. Here each hyperedge is encoded by three arms whose opening letters agree and whose dots take two different letters. A vertex can use any of four opening letters. Consistency of its dot choice at each opening letter gives a four-bit color, explaining the choice of a 2-versus-16 hypergraph coloring gap.
+\lead{Membership in NP.}\label{prop:np}
+Guess the word and check its target pairs. On each interval, the leftmost site is free or has a specified complementary partner. Pairing it splits the remainder into two independent intervals. Keep the maximum score and count its attaining folds up to two, multiplying counts within a choice and adding them across ties. The choices are disjoint. A full-interval result of $(|S|,1)$ certifies a design in $O(n^3)$ time and $O(n^2)$ space.
+
+\lead{Local exchanges.}\label{lem:exchange}
+Draw the sites around a disk. Crossing depends only on cyclic order. The target chords divide the disk into faces whose dual graph is a tree. The backbone traverses each tree edge twice. Its \emph{outgoing letter} at a face is the letter on the traversal leaving that face. A face containing a dot is \emph{marked}.
+In a design, two edges at a face cannot have the same outgoing letter $p$, since reconnecting their cyclic endpoints $p,\bar p,p,\bar p$ as nested pairs gives a tie. A dot avoids both letters of each incident edge, since it could replace an endpoint. Dots on a face with an incident edge must agree, since complementary dots could pair. A design restricts to any connected subtree with any of its dots retained. Each omitted subtree lies in a contour gap, so its target pairs extend any competitor.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lemma}\label{lem:saturated}
+A compatible perfect target with distinct outgoing letters at each face is its word's unique perfect fold.
+\end{lemma}
+\begin{proof}
+A perfect noncrossing fold has a pair on consecutive sites. In the target contour those traversals must go out and back along one leaf edge, since at the intervening face the reverse of the first traversal and any other outgoing edge have distinct letters. Delete the leaf and induct.
+\end{proof}
+\end{minipage}\par
+
+\begin{lemma}\label{lem:leaf}
+Inserting consecutive sites $p,\bar p$ as a paired leaf preserves a design if the attachment face has no outgoing $p$ and its dots avoid $p,\bar p$.
+\end{lemma}
+\begin{proof}
+Normalize any fold to contain the new pair. If both sites are free, add it. If one has a partner, release that partner. If both have external partners, join those partners to each other. They are complementary and appear in reverse order from the gap, so the reconnection is noncrossing. After deleting the new pair the score has dropped by at most one. Hence the new optimum is the old optimum plus one, and a normalized maximum restricts to the original target. A released partner would then be a visible target dot with an excluded letter. Two reconnected partners would form a target edge incident to the gap, with outgoing letter $p$. A separating chord would have crossed their former contacts. Both alternatives are excluded.
+\end{proof}
+
+\begin{lemma}[Consecutive contacts]\label{lem:lens}
+Let two disjoint contiguous backbone blocks have successive mutual pairs. Any site strictly between those contacts on either block can pair only within the two intervening segments. On each block these gaps have disjoint interiors across partner blocks of a partition.
+\end{lemma}
+\begin{proof}
+The two chords are nested. Together with the intervening segments they bound a region which no chord can leave. In particular, no contact with a third block can lie inside either segment.
+\end{proof}
+\section{The three-arm clause}\label{sec:clause}
+Identify $(\mathrm A,\mathrm C,\mathrm U,\mathrm G)$ with $(0,1,2,3)$ modulo four.
+With $\ell,r,d$ denoting \texttt{(}, \texttt{)} and \texttt{.}, define
+\[
+ P(h,t)=\ell^h d^t(rd)^{h-1}r,\qquad
+ B(h,t)=\text{\texttt{(((.((}}\,P(h,t)\,\text{\texttt{(..)(.)).))))}} .
+\]
+The clause $C(h_1,h_2,h_3;t)=B(h_1,t)B(h_2,t)B(h_3,t)$ has 57 sites
+and 21 pairs outside its three \emph{signal arms} $P(h_i,t)$. An arm's
+\emph{head} is its first opening letter. Figure~\ref{fig:branch} shows one branch.
+\begin{figure}[!htbp]
+\centering
+\definecolor{branchsignal}{RGB}{23,91,91}
+\begin{tikzpicture}[
+  x=1.06cm,y=1.0cm,
+  face/.style={circle,draw=black!75,fill=white,line width=.55pt,
+               minimum size=4.9mm,inner sep=0pt,font=\small},
+  armface/.style={face,draw=branchsignal,line width=.95pt},
+  pairing/.style={draw=black!75,line width=.65pt},
+  signalpair/.style={draw=branchsignal,line width=1.3pt},
+  figure label/.style={font=\small,inner sep=1pt}
+]
+  \node[face] (central) at (0,0) {0};
+  \node[face] (a) at (.92,0) {0};
+  \node[face] (b) at (1.84,0) {0};
+  \node[face] (c) at (2.76,0) {1};
+  \node[face] (d) at (3.68,0) {1};
+  \node[face] (junction) at (4.60,0) {0};
+  \node[armface] (s1) at (5.48,.78) {1};
+  \node[armface] (s2) at (6.40,.78) {1};
+  \node[armface] (s3) at (7.32,.78) {1};
+  \node[armface] (s4) at (8.24,.78) {1};
+  \node[face] (two) at (5.95,0) {2};
+  \node[face] (one) at (5.30,-.80) {1};
+  \foreach \u/\v in {central/a,a/b,b/c,c/d,d/junction,junction/two,junction/one}
+    \draw[pairing] (\u)--(\v);
+  \foreach \u/\v in {junction/s1,s1/s2,s2/s3,s3/s4}
+    \draw[signalpair] (\u)--(\v);
+  \node[figure label,anchor=north] at ([yshift=-3pt]central.south) {central face};
+  \node[figure label,anchor=south east] at ([xshift=1pt,yshift=5pt]junction.north)
+    {degree-four junction};
+  \node[figure label,text=branchsignal,anchor=south] at (6.86,1.12) {signal arm};
+  \node[figure label,anchor=west] at ([xshift=4pt]two.east) {two-dot hairpin};
+  \node[figure label,anchor=west] at ([xshift=4pt]one.east) {one-dot hairpin};
+\end{tikzpicture}
+\caption{One branch $B(4,1)$. Edges are pairs and vertex labels count dots. Three branches share the central face.}
+\label{fig:branch}
+\end{figure}
+
+\begin{lemma}\label{lem:necessary}
+For $h_i\ge4$ and $t\ge1$, every design has a common head $p$.
+All openings in each arm carry $p$, all closings $\bar p$, and all dots
+$p+s_i$, where $s_i\in\{-1,+1\}$ and both signs occur.
+\end{lemma}
+\begin{proof}
+First take $(h_1,h_2,h_3;t)=(4,4,4;1)$. For each compatible target $T$
+on at most 93 sites, maximize $94|R|+|R\mathbin{\backslash}T|$ over folds
+$R$. At most 46 pairs are possible, so equality with $94|T|$ recognizes
+unique optimality. On each interval maximize over interior splits and
+pairing its endpoints when complementary. These choices cover all folds,
+and intervals of length at most one score zero.
+
+Grow the branch face tree from its degree-four face, inserting one dot
+or two cyclically consecutive paired sites at a time. From each surviving
+word try all four compatible extensions and apply the interval test.
+Any earlier competitor lifts by leaving the dot free or adding the new
+pair, so induction from the empty word makes the search exhaustive.
+The calculation gives 72 branch words. Of their $72^3=373{,}248$ ordered
+triples, 1,968 pass all three cyclic two-branch tests. A rival on two
+branches lifts by retaining the third. Testing these triples on the full
+clause gives 96 designs. All obey the stated letter constraints, with
+16 per nonconstant sign pattern and none for either constant pattern.
+
+For general lengths retain each arm's outer four pairs, the three dots
+between successive pairs, and one dot on the inner face of the fourth pair. All omitted subtrees
+lie in contour gaps, so the 93-site projection inherits uniqueness. Inward
+along a marked face, the dot excludes one complementary class and distinct
+outgoing letters force consecutive openings to agree. Dots on one face
+agree. Unequal dots on adjacent faces would be complementary and could
+replace their shared edge in a tie. This propagates the constraints to
+the tips.
+\end{proof}
+
+For signs $(+,+,-)$, branch $i$ has word
+\begin{equation}\label{eq:clause-witness}
+ u_i\,\mathrm A^{h_i} b_i^t(\mathrm U b_i)^{h_i-1}\mathrm U\,v_i,
+ \qquad
+ \begin{array}{@{}ccc@{}}
+ u_i & b_i & v_i \\ \hline
+ \texttt{AACACC}&\mathrm C&\texttt{CUUGUGAGAGGUU}\\
+ \texttt{CCCACC}&\mathrm C&\texttt{CUUGUGAGAGGGG}\\
+ \texttt{UGGAGG}&\mathrm G&\texttt{GUUCUCACACCCA}
+ \end{array}
+\end{equation}
+The rows are in branch order. Their first letters leave G unused at
+the unmarked central face. Cycling the rows moves the minority sign, using the correspondingly
+permuted lengths before rotation. Reflecting $z\mapsto-z$ reverses every
+sign and fixes A and U. These operations preserve folds. At $(4,4,4;1)$
+the displayed witness has a unique optimum of 33 pairs by direct folding.
+\section{Transfer to six finite folds}\label{sec:transfer}
+In the $(+,+,-)$ witness, arm $i$ has blocks
+$O_i=\mathrm A^{h_i}$, $T_i=d_i^t$, $R_i=(\mathrm U d_i)^{h_i-1}\mathrm U$,
+where $(d_1,d_2,d_3)=(\mathrm C,\mathrm C,\mathrm G)$. Call the dots of $T_i$
+terminal and those of $R_i$ fillers. The core outside the arms has 57 sites
+and 21 target pairs.
+
+\begin{theorem}\label{thm:transfer}
+For sorted lengths $a<b<c$ and $t\ge1$, each nonconstant sign witness of
+Section~\ref{sec:clause} designs its clause whenever
+\begin{equation}\label{eq:arm-margin}
+                 \min\{a,b-a,c-b,a+b-c\}\ge10t+1000 .
+\end{equation}
+\end{theorem}
+
+\begin{lemma}[Finite calculation]\label{lem:six-folds}
+At $t'=128$, the $(+,+,-)$ witness designs its target for each permutation
+of $(900,1500,2100)$.
+\end{lemma}
+\begin{proof}
+For all six 13,938-site words the first-site interval recurrence gives
+4,521 pairs and one optimum, attained by the target $S$. Independently,
+after a cyclic shift of the word and target, maximizing
+$6970|M|+|M\mathbin{\backslash}S|$ gives $6970\cdot4521$ each time.
+Since $|M|\le6969$, the secondary score detects any tied competitor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Branch rotations and alphabet reflection reduce to $(+,+,-)$. Suppose a
+matching attains at least the target score $21+\sum_i h_i$ at lengths
+satisfying~\eqref{eq:arm-margin}. We transfer it to the representative
+of the same length order.
+
+\emph{Terminal contacts.}
+Let $F$ count filler--filler pairs and $u_0,a_0$ unmatched Us and As.
+Successive contacts between two $R$ blocks trap at least two Us and no A
+(Lemma~\ref{lem:lens}), so $u_0\ge2F-2\binom32$.
+Every other C/G pair uses a terminal or core site. There are at most
+$3t+57$ such pairs and $\sum_i h_i+57-u_0$ A/U pairs. Comparing scores
+gives $u_0\le F+3t+93$, hence $u_0\le6t+192$ and $a_0\le u_0+57$.
+A site's height is $\#\mathrm A-\#\mathrm U$ in its preceding prefix. Across a C/G chord the heights differ by at most $\max(a_0,u_0)$ because enclosed imbalance requires unmatched
+sites. Complete arms have zero imbalance. A terminal-to-terminal or
+terminal-to-core chord thus spans a height difference at least
+$|h_i-h_j|-57$ or $h_i-57$, respectively, exceeding $6t+249$.
+Terminals can pair only to fillers.
+
+\emph{Block counts.}
+Treat core sites as singletons. No block permits internal pairs, and each
+block pair permits at most one letter pairing. The support joins blocks
+with positive contact counts. Its edges on four distinct blocks never
+interleave. Within each block, preceding partners appear nearest first,
+then succeeding partners farthest first. Between two blocks selected sites
+pair in reverse order. Conversely, these rules realize any counts whose
+requested letters occur in order in each block, since they exclude crossings both for disjoint block pairs and for pairs sharing a block.
+
+Write $r_i=h_i+\delta_i$ for the occupied sites of $R_i$. Greedy selection
+of its requested letters needs a prefix of length $2r_i-s_i$, where $s_i$
+counts switches plus one if the first request is U (zero for no requests).
+Thus packing is equivalent to $2\delta_i\le s_i-1$. Each partner group
+requests a single letter, so support fixes $s_i$. Let $C_i,F_i$ count
+contacts of $R_i$ with core sites and other $R$ blocks, respectively.
+There are at most $8+C_i$ groups. Writing $\delta_i^+=\max(\delta_i,0)$ gives
+$\sum_i\delta_i^+\le\lfloor(24+57)/2\rfloor=40$. Each of the $q$ pairs
+avoiding all $R$ blocks uses a core site, so $q\le57$. Comparing
+$\sum_i r_i-F+q$ to the target gives
+\[
+ \sum_i\delta_i-F+q\ge21,\qquad F\le76,\qquad \delta_i\ge F-76 .
+\]
+
+\emph{Integral allocation.}
+Fix the support, all $\delta_i$, all core contacts by partner block, and the
+counts between $R$ blocks. Only row-to-column counts from $R_i$ to $O_j,T_j$
+can vary. Reserve one unit per positive row--column edge. Let $l(v)$ count these units
+at block $v$, and $A_j$ the core contacts at $O_j$. Residual row demands
+are $h_i+\delta_i-C_i-F_i-l(R_i)$ and column capacities are
+$h_j-A_j-l(O_j)$ and $t-l(T_j)$.
+For rows $I$ let $J,K$ index their neighboring opening and terminal columns.
+Write $v(I)=\sum_{i\in I}v_i$. Hall's theorem, applied to demand and capacity copies of the vertices, gives an integral allocation exactly when every row subset satisfies
+\[
+ h(I)-h(J)-|K|t\le U_I,
+ \qquad U_I=C(I)+F(I)-\delta(I)-A(J)-e_I .
+\]
+Here $e_I$ counts reserved units entering those columns from outside $I$.
+There are at most 18 reserved units and $\sum F_i=2F$. Thus
+$-(40+57+18)=-115\le U_I\le57+2(76)+3(76)=437$.
+
+The representative has nonnegative residual quantities. Row demands
+are at least $900-76-57-6$ since $F_i\le F$, and capacities are at least
+$900-57-3$ and $128-3$. Cancel common indices in $\Delta=h(I)-h(J)$.
+Positivity, ordering, and $a+b>c$ settle every remaining comparison.
+Thus $\Delta'$ at the representative has the same sign. Nonzero differences
+have magnitude at least $10t+1000$ originally and 300 at the representative.
+Positive $\Delta$ would violate the original cut, since
+$\Delta-|K|t\ge7t+1000>437$. For negative $\Delta$ the new left side is
+at most $-300$. For zero $\Delta$ it is at most $-128$ if $K$ is nonempty,
+and otherwise stays zero. Every cut survives.
+
+An integral allocation preserves the positive groups, hence their packing
+inequalities, and realizes the same score surplus $\sum_i\delta_i-F+q-21$.
+A matched target dot persists as a core singleton, occupied terminal column,
+or filler-letter group. A competitive fold avoiding all dots must saturate
+the paired-site projection. The target's outward letters are distinct in the verified
+length-four witness, and extending a signal only inserts degree-two faces
+with outward letters U and A. Lemma~\ref{lem:saturated} forces that fold
+to equal the target. Every genuine competitor therefore transfers to a
+distinct competitive fold, contradicting Lemma~\ref{lem:six-folds}.
+\end{proof}
+
+\begin{remark}
+For lengths $H,H+1,H+2$ with $H\ge4$ and $t=23$, Lemma~\ref{lem:necessary}
+forces an opposite-sign pair of lengths $k,k+1$ in any design. Across these
+two arms, matching $k$ openings, all 23 terminal dots and $k$ closings in
+reverse order gains 22 pairs, preserves the third arm and costs only 21 core
+pairs, a contradiction.
+\end{remark}
+\section{Forcing separator pairs}\label{sec:isolation}
+
+Join components by nested separators whose contiguous forward and return
+strands are $C^L A^K C^L$ and $G^L U^K G^L$, paired in reverse order.
+All forward strands precede all returns. Cutting one target chord per
+separator leaves one component per region. Each component has an ordinary
+part and disjoint signal arms (ports). All port pairs are A--U. The C/G
+sites of each port are dots in a homogeneous terminal interval or fillers
+of one letter on a separate contiguous strand containing only that letter
+and A, with an A between successive fillers.
+\begin{figure}[!htbp]
+\centering
+\definecolor{separatorink}{RGB}{23,91,91}
+\begin{tikzpicture}[
+  x=1.12cm,y=1cm,
+  backbone/.style={draw=black!80,line width=.8pt},
+  flank/.style={draw=separatorink,line width=1.35pt},
+  pair/.style={draw=black!66,line width=.65pt},
+  figure label/.style={font=\small,inner sep=2pt}
+]
+  \fill[separatorink!8] (1.18,1.23)--(5.47,1.23)--(5.73,0)--(1.01,0)--cycle;
+  \foreach \x in {2.66,2.99,3.83,4.16}
+    \draw[pair] (\x,0)--(\x,1.23);
+  \node[figure label] at (3.41,.615) {$\cdots$};
+  \draw[flank] (1.18,1.23)--(1.01,0);
+  \draw[flank] (5.47,1.23)--(5.73,0);
+
+  \draw[backbone,-latex] (-.37,1.23)--(.29,1.23);
+  \draw[backbone] (.29,1.23)--(6.66,1.23);
+  \draw[backbone,densely dashed,-latex] (6.66,1.23)
+    .. controls (7.51,1.23) and (7.51,0) .. (6.66,0);
+  \draw[backbone,-latex] (6.66,0)--(-.37,0);
+  \foreach \x in {2.24,4.58}
+    \foreach \y in {0,1.23}
+      \draw[backbone] (\x,\y) ++(0,-.055)--++(0,.11);
+  \foreach \x/\topbase/\bottombase/\runlength in {1.10/C/G/L,3.41/A/U/K,5.56/C/G/L} {
+    \node[figure label,anchor=south] at (\x,1.30) {$\topbase^{\runlength}$};
+    \node[figure label,anchor=north] at (\x,-.07) {$\bottombase^{\runlength}$};
+  }
+  \node[figure label,anchor=east] at (-.48,1.23) {forward};
+  \node[figure label,anchor=east] at (-.48,0) {return};
+  \node[figure label,anchor=west,align=left] at (7.39,.615) {inner\\interval};
+\end{tikzpicture}
+\caption{The heavy C--G chords enclose both central runs. The dashed arc denotes the inner backbone interval. Every maximum contains the indicated reverse-order A--U pairs.}
+\label{fig:separator}
+\end{figure}
+
+Let $p,r,e,t_0$ count ports, spine C/G runs, ordinary C/G sites and
+terminal dots, respectively. Let $o$ count all non-port C/G sites and
+$b$ those unpaired in the target. Let $a,u$ count target-unpaired As and Us. Set
+\[
+ B_0=2\binom p2,\quad W=2(a+t_0+o)+B_0+u,\quad
+ B=B_0+p^2+pr,\quad H=a+(b+e)/2+B,\quad J=2H+e .
+\]
+
+\begin{lemma}[Separator isolation]\label{lem:isolation}
+Suppose the prefix heights $\#A-\#U$ of complementary terminal intervals
+differ by more than $W$, as do those of any complementary terminal interval
+and spine run. If $K>H$ and $L>3J+1$, every maximum fold contains all $K$
+central target pairs per separator. The target is uniquely optimal exactly
+when every region cut out by one such pair per separator is uniquely optimal.
+\end{lemma}
+\begin{proof}
+Consider a matching of at least the target score. Write $d_A,d_U$ for its
+unmatched A and U counts and $F$ for its filler--filler pairs.
+Two filler strands with $q>0$ mutual contacts trap an unmatched A on each
+strand in each of the $q-1$ gaps, by Lemma~\ref{lem:lens}.
+Hence $d_A\ge2F-B_0$. Every other C/G pair uses a terminal or non-port
+site, and the A/U pair count changes by $a-d_A$. Score comparison gives
+$d_A\le a+F+t_0+o$, hence $d_A\le2(a+t_0+o)+B_0$.
+Since $d_U=d_A+u-a$, both unmatched counts are at most $W$.
+The A/U imbalance inside a C/G chord comes entirely from unmatched sites.
+The height hypothesis thus excludes terminal--terminal and terminal--spine pairs.
+
+Let $T,Y$ count filler contacts with terminals and spine sites, respectively,
+$V$ count unmatched non-port C/G sites, and $d_{\rm out}$ count unmatched
+As outside filler strands. Each repeated contact of one filler strand
+with a given terminal or spine run traps an A on the filler side. The gaps charged here and above
+have disjoint interiors on each strand (Lemma~\ref{lem:lens}). There are at
+most $p^2$ filler--terminal and $pr$ filler--spine strand choices, giving
+$d_A\ge d_{\rm out}+2F+T+Y-B$.
+Of the $y$ non-port-to-port C/G pairs, at most $e$ meet ordinary sites,
+so $y\le Y+e$. Non-port sites contribute $(o-y-V)/2$ internal pairs
+against $(o-b)/2$ in the target. The score comparison now gives
+\[
+ 0\le a-d_A+F+T+(b+y-V)/2
+ \quad\Longrightarrow\quad d_{\rm out}+F+(Y+V)/2\le H .
+\]
+At most $V+Y+e\le J$ spine C/G sites lack spine partners.
+
+Order forward Cs by increasing position and return Gs by decreasing position.
+Spine--spine contacts preserve rank after deleting the sites without spine
+partners, so their original ranks differ by at most $J$. Removing the outer
+$J$ positions at each end of a forward C run leaves more than $J$. One must
+have a partner in the corresponding G run. Thus each separator has two
+flanking chords as in Figure~\ref{fig:separator}.
+
+The region between these chords contains only $A^K,U^K$ as A/U sites.
+Since $d_{\rm out}\le H<K$, at least one A pairs with a U there. Every chord
+avoiding the runs has the same crossing relation to all pairs between them.
+The existing A/U contact therefore permits replacing the A/U pairs there
+by the full reverse-order matching. Maximality forces saturation, and reverse
+order is the unique noncrossing perfect matching of the two runs.
+Fix one forced pair per separator. Regional scores add, and any regional
+competitor extends by keeping the target elsewhere. This proves the equivalence.
+\end{proof}
+\section{The reduction}\label{sec:reduction}
+Dinur, Regev and Smyth~\cite[Theorem~4.1 and Lemmas~4.2--4.3]{drs} give an NP-hard promise problem on 3-uniform hypergraphs. In the YES case two colors suffice to avoid monochromatic edges. In the NO case even sixteen do not.
+
+\lead{Target.}
+Discard isolated vertices, number the remaining vertices and edges, and write $v,m$ for their counts. An edgeless graph maps to one dot. Otherwise $v\le3m$. For $Q=\max\{2,v+m\}$ choose
+\[
+\begin{aligned}
+ K&=100000Q^2,& L&=100K,& t&=1000QL,\\
+ D&=10000Q(t+L+K+100),& M&=10QD+1000,& h_i&=M+iD .
+\end{aligned}
+\]
+For edge $j=\{i_1,i_2,i_3\}$ take $C_j=C(h_{i_1},h_{i_2},h_{i_3};t)$ in any fixed order.
+With $E=2L+K$, output $S_1$ defined by
+\[
+ S_m=\ell^2 C_m r^2,\qquad S_j=\ell^2 C_j r^2\,\ell^E S_{j+1}r^E\quad (j<m).
+\]
+The two pairs around each clause form its stalk. Successive spine junctions are joined by $E$ nested pairs. Each arm has $O(Q^5)$ sites, so the entire dot-bracket string can be written in $O(Q^6)$ time. The 21 core pairs and two stalk pairs per clause give a total of
+\begin{equation}\label{eq:cost}
+ 23m+E(m-1)<t
+\end{equation}
+pairs outside signal arms, since $m\le Q$ and $23+3L<1000L$.
+
+\lead{Completeness.}
+Give each vertex the sign of its color in a proper two-coloring. Every edge uses both signs. For its sorted lengths $a<b<c$, the gaps are at least $D$, $a>M$, and $a+b-c\ge M-vD$. All exceed $10t+1000$, so Theorem~\ref{thm:transfer} designs each clause. Rotate every witness by $z\mapsto z+2$. All signal openings now carry U, all fillers lie on the A strand, and equal signs give equal terminal letters.
+
+Label the separators as in Lemma~\ref{lem:isolation}. From the clause toward the junction, label the first stalk edge with the unused outgoing letter. Label the second A or U, avoiding the reverse of the first. Its reverse at the junction differs from the spine letters C and G.
+There are $p=3m$ ports, $r=4(m-1)$ spine C/G runs and $61m$ ordinary sites. Thus $a,b,e,u\le61Q$, $t_0=3mt$ and $o\le4QL+61Q$ in the notation of the lemma. In particular $H\le122Q+30Q^2<K$ and $L>3J+1$.
+
+Put $\Omega=QK+61Q$. Complete arms have zero A/U imbalance, and each separator contributes at most $K$ to any prefix. Terminal heights at vertex $i$ are therefore within $\Omega$ of $-h_i$, and spine C/G heights within $\Omega$ of zero. Complementary terminals come from different vertices. Both required separations exceed $W$ because
+\[
+ W+2\Omega\le6Qt+8QL+9Q^2+2QK+427Q < D < \min_i h_i .
+\]
+The isolation lemma now fixes a central pair per separator. In each region insert the stalk at the unmarked central face of its designed clause. At an interior junction the two fragments start with G toward the preceding separator and C toward the next. These differ from the stalk's A or U. Within a fragment successive edges never take inverse steps, so Lemma~\ref{lem:leaf} restores both fragments edge by edge. End regions have at most one fragment. All regions, and hence the whole target, are uniquely optimal.
+
+\lead{Soundness.}
+Any design restricts to a design of each clause. If two occurrences of vertex $i$ had the same head $p$ but opposite signs, their terminal letters would be complementary. Dropping the fillers gives reverse-complement subsequences
+\[
+ p^{h_i}d^t\bar p^{h_i},\qquad p^{h_i}\bar d^t\bar p^{h_i}.
+\]
+Match them across the two arms in reverse order. This gains $t$ pairs over their $2h_i$ target pairs. Each new chord encloses or avoids every other signal arm, so all other arms keep their pairs. Even erasing all nonsignal pairs costs less than $t$ by~\eqref{eq:cost}, contradicting optimality.
+
+Each vertex thus has a consistent sign for each head at which it occurs. Fill missing signs arbitrarily to obtain a four-bit color. In each edge the three vertices share a head and use both signs there by Lemma~\ref{lem:necessary}, so the coloring is proper. A NO instance cannot have produced a design. This establishes NP-hardness and completes the proof of Theorem~\ref{thm:main}.\hfill$\square$
+% Keep the final proof marker at its original horizontal position.
+\relax\space
+\lead{Reproducibility.}
+Compile with \mbox{\texttt{c++ -O3 -std=c++17 verification.cpp -o verify}} and run \texttt{./verify}.
+The program enumerates the clause designs, tests the printed witness, and checks the six representatives by two exact recurrences. The largest table uses about 780 MB.
+\begin{thebibliography}{9}
+\bibitem{bonnet}
+É. Bonnet, P. Rz\k{a}\.{z}ewski and F. Sikora.
+\href{https://doi.org/10.1089/cmb.2019.0420}{Designing RNA secondary structures is hard}.
+\emph{J. Comput. Biol.} 27, 302--316 (2020).
+\bibitem{boury}
+T. Boury, S. Gardelle, L. Bulteau and Y. Ponty.
+\href{https://doi.org/10.1186/s13015-025-00278-6}{RNA inverse folding can be solved in linear time for structures without isolated stacks or base pairs}.
+\emph{Algorithms Mol. Biol.} 20, article 20 (2025).
+\bibitem{condon}
+A. Condon. \href{https://www.cs.ubc.ca/~condon/papers/icalp03.pdf}{Problems on RNA secondary structure prediction and design}. ICALP 2003, LNCS 2719, 22--32.
+\bibitem{drs}
+I. Dinur, O. Regev and C. Smyth.
+\href{https://doi.org/10.1007/s00493-005-0032-4}{The hardness of 3-uniform hypergraph coloring}.
+\emph{Combinatorica} 25, 519--535 (2005).
+\bibitem{hales}
+J. Hale\v{s}, A. Héliou, J. Ma\v{n}uch, Y. Ponty and L. Stacho.
+\href{https://doi.org/10.1007/s00453-016-0196-x}{Combinatorial RNA design: Designability and structure-approximating algorithm in Watson--Crick and Nussinov--Jacobson energy models}.
+\emph{Algorithmica} 79, 835--856 (2017).
+\bibitem{jogalekar}
+A. S. Jogalekar. \href{https://arxiv.org/abs/2608.25194}{Designability of RNA targets with up to two length-2 helices}. arXiv:2608.25194 (2026).
+\end{thebibliography}
+\end{document}

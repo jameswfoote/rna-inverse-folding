@@ -1,0 +1,9 @@
+# Lake build output and downloaded dependencies
+.lake/
+
+# Local build outputs (see README)
+verification/verify
+
+# Python and macOS artifacts
+__pycache__/
+.DS_Store

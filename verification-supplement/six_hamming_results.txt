@@ -1,0 +1,7 @@
+independent small comparisons 22621; seed 93,33,3102
+900,1500,2100 score 63018219 pairs 4521 mismatch 0
+900,2100,1500 score 63018219 pairs 4521 mismatch 0
+1500,900,2100 score 63018219 pairs 4521 mismatch 0
+1500,2100,900 score 63018219 pairs 4521 mismatch 0
+2100,900,1500 score 63018219 pairs 4521 mismatch 0
+2100,1500,900 score 63018219 pairs 4521 mismatch 0

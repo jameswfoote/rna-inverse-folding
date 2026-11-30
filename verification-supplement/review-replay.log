@@ -1,0 +1,209 @@
+Lean (version 4.25.2, arm64-apple-darwin24.6.0, commit b86e2e5824bcdbfa0e8d02dd97b4c48792a385d1, Release)
+mathlib c98ae54af00eaefe79c51b2b278361ca94e59bfb
+Checking Mathlib/Combinatorics/Hall/Finite
+Checking Folding
+'RNA.Folding.score_le_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Folding.best_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Folding.unique_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Folding.unique_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalCertificate
+'RNA.Certificate.bound' depends on axioms: [propext, Quot.sound]
+Checking Witness93
+'RNA.Witness93.witness_unique' depends on axioms: [propext, Quot.sound]
+Checking Construction
+'RNA.Construction.target_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Construction.compatible_target' depends on axioms: [propext]
+Checking WitnessIdentity
+'RNA.WitnessIdentity.displayed_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.WitnessIdentity.displayed_target' does not depend on any axioms
+Checking ClauseBlocks
+'RNA.ClauseBlocks.branch_target' depends on axioms: [propext]
+'RNA.ClauseBlocks.marked_group_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Geometry
+'RNA.Geometry.lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Geometry.distinct_partner_gaps_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Geometry.block_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Geometry.realize_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Geometry.alternating_arm_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Geometry.savings_of_groups' depends on axioms: [propext]
+'RNA.Geometry.normalizeLeaf_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Geometry.normalized_target_forces_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeometryBridge
+'RNA.GeometryBridge.matching_has_parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GeometryBridge.matching_score_le_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GeometryBridge.trace_determines_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GeometryBridge.checked_score_forces_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GeometryBridge.parse_realizes_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GeometryBridge.certified_physical_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeometryWitness93
+'RNA.GeometryWitness93.unique_physical_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Soundness
+'RNA.Soundness.inconsistent_arms_compete' depends on axioms: [propext, Quot.sound]
+'RNA.Soundness.color_from_occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryCase
+'RNA.BoundaryCase.fails_unique_test' depends on axioms: [propext, Quot.sound]
+Checking Saturated
+'RNA.Saturated.perfect_edges_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Flow
+'RNATransfer.cut_transfer' depends on axioms: [propext, Quot.sound]
+Checking FlowHall
+'RNATransfer.allocation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.allocation_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.frozen_offset_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.transfer_fixed_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TransferBridge
+'RNATransfer.group_counts_of_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.score_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.expand_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.transferred_arm_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.physical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.distinct_of_dot_group' does not depend on any axioms
+'RNATransfer.realize_scored_competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockExtraction
+'RNATransfer.Extraction.matching_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.Extraction.template_from_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.Extraction.core_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNATransfer.Extraction.source_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GapCharge
+'RNA.GapCharge.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GapCharge.contacts_minus_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GapCharge.reverse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GapCharge.oriented_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GapCharge.group_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GapCharge.charged_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Heights
+'RNA.Heights.chord_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Heights.prefix_as_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Heights.signal_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Heights.terminal_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.Heights.assembly_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Isolation
+'WCIsolation.run_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCIsolation.separator_budget' depends on axioms: [propext, Quot.sound]
+'WCIsolation.global_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCIsolation.local_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCIsolation.output_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReductionSize
+'RNA.ReductionSize.size_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IsolationSaturation
+'WCSaturation.forced_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCSaturation.flanks_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Regions
+'WCRegions.maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCRegions.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCRegions.regional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCRegions.join_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WCRegions.nested_regional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GateCNF
+'RNA.GateCNF.good_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GateData
+Checking GateRivals
+'RNA.GateRivals.check_excludes_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GateRivalData
+'RNA.GateRivalData.cut_excludes_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GatePhysical
+'RNA.GatePhysical.target_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GatePhysicalBridge
+'RNA.GatePhysicalBridge.gate_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GateDecision
+'RNA.GateDecision.exact_unsat' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking GateDesign93
+'RNA.GateDesign93.physical_gate' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking GateExtension
+'RNA.GateExtension.project_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GateExtension.marked_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GateExtension.arm_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GateExtension.gate_for_arbitrary_arms' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'RNA.GateExtension.clause_is_printed' depends on axioms: [propext]
+'RNA.GateExtension.physical_arbitrary_gate' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking the serialized gate refutation
+Gate formula contains 31951 clauses.
+LRAT accepted 32797 actions for 31951 clauses.
+independent small comparisons 22621; seed 93,33,3102
+900,1500,2100 score 63018219 pairs 4521 mismatch 0
+900,2100,1500 score 63018219 pairs 4521 mismatch 0
+1500,900,2100 score 63018219 pairs 4521 mismatch 0
+1500,2100,900 score 63018219 pairs 4521 mismatch 0
+2100,900,1500 score 63018219 pairs 4521 mismatch 0
+2100,1500,900 score 63018219 pairs 4521 mismatch 0
+check_gate_from_structure.cpp
+standalone branch designs 72
+branch triples 373248
+triples passing pair projections 1968
+full designs 96
+sign mask counts 0 16 16 16 16 16 16 0
+common head counts 24 24 24 24
+check_rotated_representatives.cpp
+900,1500,2100 cut 461 score 4521 max off-target pairs 0
+900,2100,1500 cut 461 score 4521 max off-target pairs 0
+1500,900,2100 cut 761 score 4521 max off-target pairs 0
+1500,2100,900 cut 761 score 4521 max off-target pairs 0
+2100,900,1500 cut 1061 score 4521 max off-target pairs 0
+2100,1500,900 cut 1061 score 4521 max off-target pairs 0
+check_local_transfer.cpp
+4 4 4  tip 1  length 93  target 33  optimum 33  ambiguous 0
+900 1500 2100  tip 128  length 13938  target 4521  optimum 4521  ambiguous 0
+900 2100 1500  tip 128  length 13938  target 4521  optimum 4521  ambiguous 0
+1500 900 2100  tip 128  length 13938  target 4521  optimum 4521  ambiguous 0
+1500 2100 900  tip 128  length 13938  target 4521  optimum 4521  ambiguous 0
+2100 900 1500  tip 128  length 13938  target 4521  optimum 4521  ambiguous 0
+2100 1500 900  tip 128  length 13938  target 4521  optimum 4521  ambiguous 0
+All three checks passed.
+Replay complete.
+
+Final source checks using the cleanly compiled dependencies
+Checking ClauseBlocks
+'RNA.ClauseBlocks.branch_target' depends on axioms: [propext]
+'RNA.ClauseBlocks.marked_group_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.ClauseBlocks.branch_neutral' depends on axioms: [propext, Quot.sound]
+'RNA.ClauseBlocks.actual_terminal_height' depends on axioms: [propext, Quot.sound]
+Checking BoundaryCase
+'RNA.BoundaryCase.fails_unique_test' depends on axioms: [propext, Quot.sound]
+Checking CompressedCertificate
+'RNA.CompressedCertificate.affine_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.CompressedCertificate.affine_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.CompressedCertificate.compressed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+900,1500,2100 upper=63018219 compatible_splits=113565156636 retained_partners=17704215 affine_runs=1046311 corner_checks=1470200686
+900,2100,1500 upper=63018219 compatible_splits=108458189436 retained_partners=17982720 affine_runs=1079231 corner_checks=1597126957
+1500,900,2100 upper=63018219 compatible_splits=113339796336 retained_partners=17712907 affine_runs=1187849 corner_checks=1679359266
+1500,2100,900 upper=63018219 compatible_splits=103950981936 retained_partners=16658781 affine_runs=1230136 corner_checks=1787046110
+2100,900,1500 upper=63018219 compatible_splits=107773828836 retained_partners=18002670 affine_runs=1404266 corner_checks=2130549917
+2100,1500,900 upper=63018219 compatible_splits=103275981636 retained_partners=16666273 affine_runs=1306189 corner_checks=1938516228
+Supplemental replay complete.
+Checking GateDecode against the clean build
+'RNA.GateDecode.decode_parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RNA.GateDecode.raw_printed_gate' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+Certificate corruption controls
+perturbed one-cell upper bound: rejected (violated upper bound at parent corner)
+truncated certificate: rejected (invalid or incomplete certificate)
+Removed the final empty-clause derivation. Return code 1.
+uncaught exception: LRAT check rejected the proof
+
+Regenerated certificate identities
+1500-2100-900.hcert.gz matches regenerated table; gzip SHA256 a313bb64c60138d5a66c33acf7734a89eb7aa32a57450a364515a32227827937; decoded SHA256 e2c849a91a8f3bde8f145076713987368894bdfee8da0332ee9083b2a3aa4669
+1500-900-2100.hcert.gz matches regenerated table; gzip SHA256 29221ec036fbe33bf5e5b84dd8ad6d2060d9723a7ebf66e5362de642f7b866f8; decoded SHA256 6f3b062e4e51fd421aa4fa949050157849523e9de983764d4d634fda3902fee4
+2100-1500-900.hcert.gz matches regenerated table; gzip SHA256 13d83fd0945e66c4256a1db4ca67c68050e5f18a2828fc386ef92e13553e3781; decoded SHA256 b4f4a5da0c7356fbae8061f874ef2745fc2bb93982e3f37eeb08d2e9ae49c6a8
+2100-900-1500.hcert.gz matches regenerated table; gzip SHA256 3f6685bc3022515a2cf1f7f423cf3395fd5bb01942b9b66b2e3b7145c3f6bc53; decoded SHA256 1b878a9c640b781bada5e0b5362ba7f456ae8e0f4535abc63780c92e32a1ff58
+900-1500-2100.hcert.gz matches regenerated table; gzip SHA256 6f186d21a655dd79ceea914c10001f9174a3dac83d3c06f4d5a94d81cb0d5d42; decoded SHA256 c7d07e73774a6e7ba16833e906e2f867d07a796109c556b5f32e5202b84ee6b9
+900-2100-1500.hcert.gz matches regenerated table; gzip SHA256 970438b1fb85d4de770f9558dc33197238ec83cf7769545274c299452a9115e6; decoded SHA256 5da22056cc0dd62fb35e53b6af203c588e11bc1d373735ecd32059a0e73972a9

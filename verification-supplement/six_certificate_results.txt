@@ -1,0 +1,6 @@
+900,1500,2100 upper=63018219 compatible_splits=113565156636 retained_partners=17704215 affine_runs=1046311 corner_checks=1470200686
+900,2100,1500 upper=63018219 compatible_splits=108458189436 retained_partners=17982720 affine_runs=1079231 corner_checks=1597126957
+1500,900,2100 upper=63018219 compatible_splits=113339796336 retained_partners=17712907 affine_runs=1187849 corner_checks=1679359266
+1500,2100,900 upper=63018219 compatible_splits=103950981936 retained_partners=16658781 affine_runs=1230136 corner_checks=1787046110
+2100,900,1500 upper=63018219 compatible_splits=107773828836 retained_partners=18002670 affine_runs=1404266 corner_checks=2130549917
+2100,1500,900 upper=63018219 compatible_splits=103275981636 retained_partners=16666273 affine_runs=1306189 corner_checks=1938516228

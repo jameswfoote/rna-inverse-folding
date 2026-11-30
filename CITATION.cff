@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the Zenodo record below."
+type: software
+title: "RNA inverse folding without prescribed bases is NP-complete in the Watson–Crick maximum-pair model"
+abstract: >-
+  Deciding whether a pseudoknot-free RNA secondary structure is the unique
+  maximum-pair fold of some RNA sequence is NP-complete, with only Watson–Crick
+  pairs, zero minimum pairing span, and no prescribed bases. The package
+  contains the manuscript and its LaTeX source, a standalone C++ verifier for
+  the finite calculations, Lean 4 formalizations of supporting lemmas, exact
+  interval certificates, and additional checkers.
+authors:
+  - family-names: Foote
+    given-names: James
+    affiliation: University of British Columbia
+    orcid: "https://orcid.org/0009-0004-3841-8020"
+version: 1.0.0
+date-released: "2026-11-30"
+doi: 10.5281/zenodo.24676173
+url: "https://doi.org/10.5281/zenodo.24676173"
+repository-code: "https://github.com/jameswfoote/rna-inverse-folding"
+license: CC-BY-4.0
+keywords:
+  - RNA inverse folding
+  - RNA secondary structure
+  - RNA designability
+  - computational biology
+  - mathematical biology
+  - computational complexity
+  - NP-completeness
+  - Watson–Crick model
+  - combinatorial RNA design
+  - hypergraph coloring
+  - noncrossing matchings
+  - Lean 4
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24676173
+    description: "Zenodo record, version 1.0.0"
+preferred-citation:
+  type: generic
+  title: "RNA inverse folding without prescribed bases is NP-complete in the Watson–Crick maximum-pair model"
+  authors:
+    - family-names: Foote
+      given-names: James
+      affiliation: University of British Columbia
+      orcid: "https://orcid.org/0009-0004-3841-8020"
+  year: 2026
+  month: 11
+  publisher:
+    name: Zenodo
+  version: 1.0.0
+  doi: 10.5281/zenodo.24676173
+  url: "https://doi.org/10.5281/zenodo.24676173"
